@@ -1,0 +1,172 @@
+{
+  "entities": {
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Student career profile, gamification metrics, and opt-in leaderboard visibility without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "college": { "type": "string", "maxLength": 120 },
+        "major": { "type": "string", "maxLength": 100 },
+        "graduationYear": { "type": "integer" },
+        "targetRole": { "type": "string", "maxLength": 100 },
+        "careerInterests": { "type": "array", "description": "Up to 10 career interest labels." },
+        "skills": { "type": "array", "description": "Up to 20 acquired skill labels." },
+        "xp": { "type": "number" },
+        "level": { "type": "integer" },
+        "streak": { "type": "integer" },
+        "longestStreak": { "type": "integer" },
+        "punctualityScore": { "type": "number" },
+        "totalStudyMinutes": { "type": "number" },
+        "completedCourses": { "type": "array", "description": "Up to 30 completed course IDs." },
+        "earnedBadges": { "type": "array", "description": "Up to 20 earned badge IDs." },
+        "leaderboardOptIn": { "type": "boolean" },
+        "futureSelfVision": { "type": "string", "maxLength": 600 },
+        "lastActiveDate": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "xp", "level", "streak", "punctualityScore", "leaderboardOptIn", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Private student PII and notification preferences restricted strictly to owner.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "remindersEnabled": { "type": "boolean" },
+        "dailyGoalMinutes": { "type": "integer" },
+        "theme": { "type": "string", "enum": ["dark", "light"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "remindersEnabled", "dailyGoalMinutes", "theme", "createdAt", "updatedAt"]
+    },
+    "CareerTask": {
+      "title": "CareerTask",
+      "description": "Daily task, scheduled class/study block, or career deadline.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": { "type": "string", "enum": ["study", "class", "project", "interview", "habit", "deadline"] },
+        "scheduledTime": { "type": "string", "maxLength": 20 },
+        "dueDate": { "type": "string", "maxLength": 20 },
+        "durationMinutes": { "type": "integer" },
+        "priority": { "type": "string", "enum": ["high", "medium", "low"] },
+        "completed": { "type": "boolean" },
+        "completedOnTime": { "type": "boolean" },
+        "xpReward": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "title", "category", "scheduledTime", "dueDate", "durationMinutes", "priority", "completed", "completedOnTime", "xpReward", "createdAt", "updatedAt"]
+    },
+    "DisciplineHabit": {
+      "title": "DisciplineHabit",
+      "description": "Daily discipline habit tracked for consistency and punctuality.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "targetTime": { "type": "string", "maxLength": 20 },
+        "category": { "type": "string", "enum": ["morning", "study", "health", "career"] },
+        "streak": { "type": "integer" },
+        "completedDates": { "type": "array", "description": "Up to 90 YYYY-MM-DD entries." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "title", "targetTime", "category", "streak", "completedDates", "createdAt", "updatedAt"]
+    },
+    "StudySessionLog": {
+      "title": "StudySessionLog",
+      "description": "Completed focus study session used for analytics and streak calculation.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "date": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "minutes": { "type": "integer" },
+        "onTime": { "type": "boolean" },
+        "xpEarned": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "subject", "date", "minutes", "onTime", "xpEarned", "createdAt"]
+    },
+    "RoadmapProgress": {
+      "title": "RoadmapProgress",
+      "description": "Student progress across the 8 CareerOS journey stages.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "completedSteps": { "type": "array", "description": "Up to 64 completed roadmap step IDs." },
+        "currentStage": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "targetTimelineMonths": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "completedSteps", "currentStage", "targetTimelineMonths", "updatedAt"]
+    },
+    "AcademyProgress": {
+      "title": "AcademyProgress",
+      "description": "Skill Development Academy lessons, quizzes, and daily challenges.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "completedLessonIds": { "type": "array", "description": "Up to 100 completed lesson IDs." },
+        "completedChallengeDates": { "type": "array", "description": "Up to 60 daily challenge dates." },
+        "quizScores": { "type": "object", "description": "Map of moduleId to score percentage." },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "completedLessonIds", "completedChallengeDates", "quizScores", "updatedAt"]
+    },
+    "MentorMessage": {
+      "title": "MentorMessage",
+      "description": "Persisted AI Career Mentor conversation message.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string", "minLength": 1, "maxLength": 8000 },
+        "topic": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "role", "content", "topic", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Public career profile and opt-in leaderboard metrics without PII."
+    },
+    "/users/{userId}/private/info": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Owner-only PII and personal settings."
+    },
+    "/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/CareerTask" },
+      "description": "Student daily tasks, timetable blocks, and deadlines."
+    },
+    "/habits/{habitId}": {
+      "schema": { "$ref": "#/entities/DisciplineHabit" },
+      "description": "Student daily discipline habits."
+    },
+    "/studyLogs/{logId}": {
+      "schema": { "$ref": "#/entities/StudySessionLog" },
+      "description": "Focus study session records for analytics."
+    },
+    "/roadmapProgress/{userId}": {
+      "schema": { "$ref": "#/entities/RoadmapProgress" },
+      "description": "Student career journey stage progress."
+    },
+    "/academyProgress/{userId}": {
+      "schema": { "$ref": "#/entities/AcademyProgress" },
+      "description": "Skill Development Academy completion and quiz records."
+    },
+    "/mentorChats/{messageId}": {
+      "schema": { "$ref": "#/entities/MentorMessage" },
+      "description": "AI Career Mentor conversation history."
+    }
+  }
+}

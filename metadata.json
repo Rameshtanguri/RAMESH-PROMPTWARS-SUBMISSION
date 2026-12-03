@@ -1,0 +1,6 @@
+{
+  "name": "CareerOS",
+  "description": "Personal career operating system for Gen-Z students combining AI mentorship, discipline tracking, skill mastery, and gamified career roadmaps.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
